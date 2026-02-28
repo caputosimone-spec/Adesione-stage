@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adesione Stage Estivo</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; line-height: 1.35; }
+    .box { max-width: 560px; padding: 18px; border: 1px solid #ddd; border-radius: 12px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, textarea, button {
+      width: 100%; padding: 10px; margin-top: 6px;
+      border: 1px solid #ccc; border-radius: 10px; font-size: 16px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    button { margin-top: 14px; cursor: pointer; }
+    .note { margin-top: 10px; color: #444; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <img src="imgonde.jpg" alt="Onde Radio" width="300">
+    <h2>Adesione — Stage/Collaborazione estiva</h2>
+    <p>
+      Compila i dati e invia: verrà preparata una mail di adesione al docente.
+    </p>
+
+    <form id="adesioneForm">
+      <label for="nome">Nome e Cognome</label>
+      <input id="nome" name="nome" type="text" required placeholder="Es. Mario Rossi" />
+
+      <label for="classe">Classe</label>
+      <input id="classe" name="classe" type="text" required placeholder="Es. 3A INF" />
+
+      <label for="telefono">Telefono (opzionale)</label>
+      <input id="telefono" name="telefono" type="tel" placeholder="Es. 3331234567" />
+
+      <label for="nota">Nota (opzionale)</label>
+      <textarea id="nota" name="nota" placeholder="Es. periodo disponibile, preferenze, ecc."></textarea>
+
+      <label>
+        <input id="consenso" type="checkbox" required style="width:auto; margin-right:8px;">
+        Dichiaro di essere interessato/a e disponibile a essere inserito/a nella lista.
+      </label>
+
+      <button type="submit">Invia adesione (mail)</button>
+
+      <div class="note">
+        Se non sei interessato/a, non devi fare nulla.
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const TO = "caputo.simone@majoranamaitani.edu.it";
+
+    document.getElementById("adesioneForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const classe = document.getElementById("classe").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const nota = document.getElementById("nota").value.trim();
+
+      const subject = `Adesione stage estivo - ${nome} (${classe})`;
+
+      const bodyLines = [
+        "Buongiorno Prof.,",
+        "",
+        "con la presente confermo di essere interessato/a e disponibile a essere inserito/a nella lista studenti da proporre per opportunità di stage/collaborazione formativa estiva presso azienda locale (trasmissioni radio/tecnologie correlate).",
+        "",
+        `Nome e Cognome: ${nome}`,
+        `Classe: ${classe}`,
+        `Telefono: ${telefono || "-"}`,
+        `Nota: ${nota || "-"}`,
+        "",
+        "Cordiali saluti",
+        nome
+      ];
+
+      const body = encodeURIComponent(bodyLines.join("\n"));
+      const mailto = `mailto:${encodeURIComponent(TO)}?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
